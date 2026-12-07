@@ -31632,3 +31632,6 @@ defineI18nPage(I18N["zh-CN"], "repository/agents", () => ({
         ['.BannerDescription', '仅在付费计划中可用。试用 Copilot Pro，可免费 30 天。'],
     ],
 }));
+
+// 新加坡使用简体中文；保留独立区域语言标记，并复用现有简体中文词库。
+I18N["zh-SG"] = I18N["zh-CN"];

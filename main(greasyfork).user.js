@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         GitHub 中文化插件
+// @name         GitHub 中文化插件（新加坡）
 // @namespace    https://github.com/maboloshi/github-chinese
-// @description  中文化 GitHub 界面的部分菜单及内容。原作者为楼教主(http://www.52cik.com/)。
+// @description  将 GitHub 界面本地化为简体中文（新加坡）。原作者为楼教主(http://www.52cik.com/)。
 // @copyright    2021, 沙漠之子 (https://maboloshi.github.io/Blog)
 // @icon         https://github.githubassets.com/pinned-octocat.svg
 // @version      1.9.2.4-2026-11-10
@@ -26,7 +26,14 @@
 (function (window, document, undefined) {
     'use strict';
 
-    const lang = I18N.zh ? 'zh' : 'zh-CN'; // 设置默认语言
+    if (!I18N["zh-SG"]) {
+        const simplifiedChinese = I18N["zh-CN"] || I18N.zh;
+        if (!simplifiedChinese) {
+            throw new Error('[GitHub 中文化插件] 缺少简体中文词库，无法初始化 zh-SG');
+        }
+        I18N["zh-SG"] = simplifiedChinese;
+    }
+    const lang = 'zh-SG'; // 新加坡简体中文
     let page;
     let enable_RegExp = GM_getValue("enable_RegExp", 1);
 
@@ -833,13 +840,13 @@
      */
     function initLangEnv() {
         // 设置初始语言
-        document.documentElement.lang = 'zh-CN';
+        document.documentElement.lang = 'zh-SG';
 
         // 监视语言属性变化，防止被改回英文
         const langObserver = new MutationObserver(() => {
             // 如果检测到语言被改回英文，重新设置
             if (document.documentElement.lang === "en") {
-                document.documentElement.lang = 'zh-CN';
+                document.documentElement.lang = 'zh-SG';
             }
         });
         langObserver.observe(document.documentElement, { attributeFilter: ['lang'] });

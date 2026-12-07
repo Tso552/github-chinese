@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         GitHub 中文化插件
+// @name         GitHub 中文化插件（新加坡）
 // @namespace    https://github.com/maboloshi/github-chinese
-// @description  中文化 GitHub 界面的部分菜单及内容。原作者为楼教主(http://www.52cik.com/)。
+// @description  将 GitHub 界面本地化为简体中文（新加坡）。原作者为楼教主(http://www.52cik.com/)。
 // @copyright    2021, 沙漠之子 (https://maboloshi.github.io/Blog)
 // @icon         https://github.githubassets.com/pinned-octocat.svg
 // @version      1.9.4.6-2026-11-29
@@ -30,7 +30,7 @@
 
     /* =========================== 全局配置常量 =========================== */
     const CONFIG = {
-        LANG: 'zh-CN', // 默认语言
+        LANG: 'zh-SG', // 新加坡简体中文
         DEV: false, // 默认不开启开发者模式
         PAGE_MAP: { // 站点域名 -> 类型映射
             'gist.github.com': 'gist',
@@ -150,6 +150,12 @@
         if (typeof I18N === 'undefined') {
             alert('GitHub 汉化插件：词库文件 locals.js 未加载，脚本无法运行！');
             throw new Error('[GitHub 中文化插件] 词库文件 locals.js 未加载');
+        }
+        if (!I18N["zh-SG"]) {
+            if (!I18N["zh-CN"]) {
+                throw new Error('[GitHub 中文化插件] 缺少简体中文词库，无法初始化 zh-SG');
+            }
+            I18N["zh-SG"] = I18N["zh-CN"];
         }
     }
 
